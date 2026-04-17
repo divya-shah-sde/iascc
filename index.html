@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>IASCC NY – 30 Wonderful Years</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@400;600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet"/>
+
+  <style>
+    :root {
+      --gold:       #D4AF37;
+      --gold-light: #F5D76E;
+      --crimson:    #9B1C2E;
+      --crimson-dk: #6B0F1E;
+      --navy:       #0A1628;
+      --ivory:      #FAF5E9;
+      --saffron:    #E8700A;
+      --teal:       #0F6B6B;
+      --ff-display: 'Cinzel Decorative', serif;
+      --ff-serif:   'Cinzel', serif;
+      --ff-body:    'Lora', serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--navy);
+      color: var(--ivory);
+      font-family: var(--ff-body);
+      overflow-x: hidden;
+    }
+
+    /* ─── PARTICLE CANVAS ─── */
+    #particles { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+
+    /* ─── HERO ─── */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem 1.5rem 3rem;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 0%, rgba(212,175,55,.18) 0%, transparent 70%),
+        radial-gradient(ellipse 60% 50% at 20% 100%, rgba(155,28,46,.25) 0%, transparent 70%),
+        radial-gradient(ellipse 60% 50% at 80% 100%, rgba(232,112,10,.15) 0%, transparent 70%);
+      z-index: 1;
+    }
+
+    .hero-content { position: relative; z-index: 2; max-width: 900px; }
+
+    /* ─── FLAGS BAR ─── */
+    .flags-bar {
+      display: flex; align-items: center; justify-content: center; gap: 1rem;
+      margin-bottom: 1.2rem;
+      animation: slideDown .8s ease both;
+    }
+    .flag-pill {
+      display: flex; align-items: center; gap: .5rem;
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(212,175,55,.3);
+      border-radius: 50px;
+      padding: .35rem .9rem;
+      font-family: var(--ff-serif);
+      font-size: .78rem;
+      letter-spacing: .08em;
+      color: var(--gold-light);
+    }
+    .flag-emoji { font-size: 1.3rem; }
+
+    /* ─── ORG NAME ─── */
+    .org-name {
+      font-family: var(--ff-serif);
+      font-size: clamp(1rem, 2.8vw, 1.5rem);
+      letter-spacing: .15em;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: .4rem;
+      animation: slideDown .9s .1s ease both;
+    }
+
+    .tagline {
+      font-family: var(--ff-body);
+      font-style: italic;
+      color: rgba(250,245,233,.7);
+      font-size: clamp(.9rem, 2vw, 1.1rem);
+      margin-bottom: 1.8rem;
+      animation: fadeIn 1s .3s ease both;
+    }
+
+    /* ─── BIG 30 ─── */
+    .thirty-wrap {
+      position: relative;
+      display: inline-block;
+      margin-bottom: .5rem;
+      animation: popIn 1s .4s cubic-bezier(.34,1.56,.64,1) both;
+    }
+    .thirty-bg-text {
+      font-family: var(--ff-display);
+      font-size: clamp(9rem, 28vw, 18rem);
+      font-weight: 900;
+      line-height: 1;
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 40%, #a0722a 70%, var(--gold) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      filter: drop-shadow(0 6px 30px rgba(212,175,55,.5));
+      user-select: none;
+    }
+    .thirty-label {
+      position: absolute;
+      top: 50%; right: -1rem;
+      transform: translateY(-50%);
+      text-align: left;
+    }
+    .wonderful {
+      font-family: var(--ff-display);
+      font-size: clamp(1.4rem, 5vw, 3.2rem);
+      font-weight: 700;
+      color: var(--gold-light);
+      text-shadow: 0 2px 12px rgba(212,175,55,.6);
+      display: block;
+    }
+    .years {
+      font-family: var(--ff-display);
+      font-size: clamp(2rem, 6.5vw, 4.8rem);
+      font-weight: 900;
+      background: linear-gradient(90deg, #fff 0%, var(--gold-light) 60%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      display: block;
+      line-height: 1;
+    }
+
+    .subtitle-band {
+      display: inline-block;
+      background: linear-gradient(90deg, transparent, rgba(212,175,55,.15), transparent);
+      border-top: 1px solid rgba(212,175,55,.4);
+      border-bottom: 1px solid rgba(212,175,55,.4);
+      padding: .5rem 2rem;
+      font-family: var(--ff-serif);
+      font-size: clamp(.85rem, 2.5vw, 1.2rem);
+      letter-spacing: .12em;
+      color: var(--gold-light);
+      margin-bottom: 2.5rem;
+      animation: fadeIn 1s .7s ease both;
+    }
+
+    /* ─── SAVE THE DATE ─── */
+    .std-card {
+      position: relative;
+      display: inline-block;
+      background: linear-gradient(135deg, var(--crimson-dk) 0%, var(--crimson) 100%);
+      border: 2px solid var(--gold);
+      border-radius: 16px;
+      padding: 1.6rem 3rem;
+      box-shadow:
+        0 0 0 4px rgba(212,175,55,.15),
+        0 20px 60px rgba(155,28,46,.5),
+        0 0 80px rgba(212,175,55,.1) inset;
+      animation: popIn 1s .8s cubic-bezier(.34,1.56,.64,1) both;
+      overflow: hidden;
+    }
+    .std-card::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 10px,
+        rgba(255,255,255,.02) 10px,
+        rgba(255,255,255,.02) 20px
+      );
+    }
+    .std-label {
+      font-family: var(--ff-serif);
+      font-size: clamp(.75rem, 2vw, 1rem);
+      letter-spacing: .25em;
+      color: var(--gold-light);
+      text-transform: uppercase;
+      margin-bottom: .3rem;
+    }
+    .std-dates {
+      font-family: var(--ff-display);
+      font-size: clamp(2rem, 7vw, 4rem);
+      font-weight: 700;
+      color: #fff;
+      text-shadow: 0 0 30px rgba(255,255,255,.4);
+      line-height: 1.1;
+    }
+    .std-day {
+      font-family: var(--ff-serif);
+      font-size: clamp(.8rem, 2vw, 1.1rem);
+      color: rgba(255,255,255,.8);
+      letter-spacing: .1em;
+      margin-top: .3rem;
+    }
+
+    /* ─── COUNTDOWN ─── */
+    .countdown-section {
+      position: relative; z-index: 2;
+      padding: 4rem 1rem;
+      text-align: center;
+    }
+    .countdown-title {
+      font-family: var(--ff-serif);
+      font-size: clamp(1rem, 3vw, 1.4rem);
+      letter-spacing: .2em;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 2rem;
+    }
+    .countdown-grid {
+      display: flex;
+      justify-content: center;
+      gap: clamp(.6rem, 2vw, 1.5rem);
+      flex-wrap: wrap;
+    }
+    .cd-block {
+      background: rgba(255,255,255,.04);
+      border: 1px solid rgba(212,175,55,.3);
+      border-radius: 12px;
+      padding: 1.2rem 1.6rem;
+      min-width: 90px;
+      position: relative;
+      overflow: hidden;
+      transition: transform .3s, box-shadow .3s;
+    }
+    .cd-block:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 30px rgba(212,175,55,.2);
+    }
+    .cd-block::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+    .cd-num {
+      font-family: var(--ff-display);
+      font-size: clamp(2rem, 6vw, 3.2rem);
+      font-weight: 700;
+      background: linear-gradient(180deg, #fff 0%, var(--gold-light) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1;
+    }
+    .cd-label {
+      font-family: var(--ff-serif);
+      font-size: .65rem;
+      letter-spacing: .18em;
+      color: rgba(250,245,233,.55);
+      text-transform: uppercase;
+      margin-top: .35rem;
+    }
+
+    /* ─── DIVIDER ─── */
+    .ornament-divider {
+      display: flex; align-items: center; gap: 1rem;
+      justify-content: center;
+      padding: .5rem 0;
+      color: var(--gold);
+      opacity: .5;
+    }
+    .ornament-divider::before, .ornament-divider::after {
+      content: '';
+      flex: 1; max-width: 200px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    /* ─── HIGHLIGHTS ─── */
+    .highlights-section {
+      position: relative; z-index: 2;
+      padding: 3rem 1rem 4rem;
+    }
+    .section-heading {
+      font-family: var(--ff-serif);
+      font-size: clamp(1.4rem, 4vw, 2.2rem);
+      color: var(--gold-light);
+      text-align: center;
+      margin-bottom: .5rem;
+      letter-spacing: .1em;
+    }
+    .section-sub {
+      text-align: center;
+      font-style: italic;
+      color: rgba(250,245,233,.55);
+      font-size: .95rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .highlight-card {
+      background: rgba(255,255,255,.04);
+      border: 1px solid rgba(212,175,55,.2);
+      border-radius: 16px;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      transition: transform .35s, box-shadow .35s, border-color .35s;
+      height: 100%;
+    }
+    .highlight-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--gold);
+      box-shadow: 0 16px 40px rgba(212,175,55,.15);
+    }
+    .hi-icon {
+      font-size: 2.8rem;
+      margin-bottom: 1rem;
+      display: block;
+      filter: drop-shadow(0 2px 8px rgba(212,175,55,.4));
+    }
+    .hi-title {
+      font-family: var(--ff-serif);
+      font-size: 1.05rem;
+      color: var(--gold-light);
+      letter-spacing: .1em;
+      margin-bottom: .5rem;
+    }
+    .hi-desc {
+      font-size: .88rem;
+      color: rgba(250,245,233,.6);
+      line-height: 1.6;
+    }
+
+    /* ─── MILESTONE STRIP ─── */
+    .milestone-strip {
+      position: relative; z-index: 2;
+      background: linear-gradient(90deg, var(--crimson-dk), var(--crimson), var(--crimson-dk));
+      border-top: 1px solid rgba(212,175,55,.3);
+      border-bottom: 1px solid rgba(212,175,55,.3);
+      padding: 2.5rem 1rem;
+      text-align: center;
+      overflow: hidden;
+    }
+    .milestone-strip::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 60% 80% at 50% 50%, rgba(212,175,55,.08), transparent);
+    }
+    .milestone-num {
+      font-family: var(--ff-display);
+      font-size: clamp(2rem, 6vw, 3.5rem);
+      font-weight: 700;
+      color: var(--gold-light);
+      text-shadow: 0 0 20px rgba(212,175,55,.5);
+    }
+    .milestone-desc {
+      font-family: var(--ff-serif);
+      font-size: clamp(.75rem, 2vw, .95rem);
+      letter-spacing: .12em;
+      color: rgba(255,255,255,.75);
+      margin-top: .25rem;
+    }
+    .ms-divider {
+      width: 1px;
+      background: rgba(212,175,55,.3);
+      height: 60px;
+      align-self: center;
+    }
+
+    /* ─── COMING SOON PANEL ─── */
+    .coming-soon-section {
+      position: relative; z-index: 2;
+      padding: 4rem 1rem;
+      text-align: center;
+    }
+    .cs-badge {
+      display: inline-block;
+      background: rgba(232,112,10,.15);
+      border: 1px solid rgba(232,112,10,.4);
+      border-radius: 50px;
+      padding: .35rem 1.2rem;
+      font-family: var(--ff-serif);
+      font-size: .75rem;
+      letter-spacing: .18em;
+      color: var(--saffron);
+      text-transform: uppercase;
+      margin-bottom: 1.2rem;
+    }
+    .cs-title {
+      font-family: var(--ff-display);
+      font-size: clamp(2rem, 6vw, 3.5rem);
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: .8rem;
+    }
+    .cs-desc {
+      color: rgba(250,245,233,.6);
+      max-width: 480px;
+      margin: 0 auto 2rem;
+      line-height: 1.7;
+      font-size: .95rem;
+    }
+
+    /* Email form */
+    .notify-form {
+      display: flex; gap: .6rem; flex-wrap: wrap;
+      justify-content: center; max-width: 480px; margin: 0 auto 1.2rem;
+    }
+    .notify-form input {
+      flex: 1; min-width: 200px;
+      background: rgba(255,255,255,.07);
+      border: 1px solid rgba(212,175,55,.35);
+      border-radius: 8px;
+      padding: .7rem 1rem;
+      color: #fff;
+      font-family: var(--ff-body);
+      font-size: .9rem;
+      outline: none;
+      transition: border-color .2s;
+    }
+    .notify-form input::placeholder { color: rgba(255,255,255,.35); }
+    .notify-form input:focus { border-color: var(--gold); }
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold), var(--saffron));
+      color: var(--navy);
+      border: none;
+      border-radius: 8px;
+      padding: .7rem 1.6rem;
+      font-family: var(--ff-serif);
+      font-weight: 700;
+      font-size: .9rem;
+      letter-spacing: .06em;
+      cursor: pointer;
+      transition: filter .25s, transform .2s;
+    }
+    .btn-gold:hover { filter: brightness(1.15); transform: translateY(-2px); }
+    .success-msg {
+      color: #7ee8a2;
+      font-style: italic;
+      font-size: .9rem;
+      display: none;
+      margin-top: .5rem;
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      position: relative; z-index: 2;
+      border-top: 1px solid rgba(212,175,55,.15);
+      padding: 2rem 1rem;
+      text-align: center;
+    }
+    .footer-logo {
+      font-family: var(--ff-serif);
+      font-size: 1rem;
+      letter-spacing: .15em;
+      color: var(--gold);
+      margin-bottom: .4rem;
+    }
+    .footer-sub {
+      font-size: .78rem;
+      color: rgba(250,245,233,.35);
+      letter-spacing: .08em;
+    }
+
+    /* ─── ANIMATIONS ─── */
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; } to { opacity: 1; }
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(.6); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+    @keyframes shimmer {
+      0%   { background-position: -200% center; }
+      100% { background-position:  200% center; }
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0);   }
+      50%       { transform: translateY(-10px); }
+    }
+    @keyframes spin-slow {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+    @keyframes pulse-ring {
+      0%   { box-shadow: 0 0 0 0 rgba(212,175,55,.5); }
+      70%  { box-shadow: 0 0 0 16px rgba(212,175,55,0); }
+      100% { box-shadow: 0 0 0 0 rgba(212,175,55,0); }
+    }
+
+    .float-anim { animation: float 4s ease-in-out infinite; }
+    .std-card   { animation: pulse-ring 2.5s infinite; }
+
+    /* Fade-in on scroll */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ─── RESPONSIVE TWEAKS ─── */
+    @media (max-width: 576px) {
+      .thirty-label { position: static; transform: none; text-align: center; }
+      .thirty-wrap  { display: block; }
+    }
+    @media (max-width: 768px) {
+      .ms-divider { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<canvas id="particles"></canvas>
+
+<!-- ══════════════════════════════ HERO ══════════════════════════════ -->
+<section class="hero">
+  <div class="hero-content">
+
+    <!-- Flags -->
+    <div class="flags-bar">
+      <div class="flag-pill"><span class="flag-emoji">🇮🇳</span> India</div>
+      <div class="flag-pill" style="border-color:rgba(255,255,255,.2);color:rgba(250,245,233,.5);">✦</div>
+      <div class="flag-pill"><span class="flag-emoji">🇺🇸</span> United States</div>
+    </div>
+
+    <!-- Org name -->
+    <div class="org-name">Indo-American Senior Citizen Center of New York, Inc.</div>
+    <div class="tagline">Honoring Our Past &nbsp;·&nbsp; Celebrating Our Future</div>
+
+    <!-- 30 -->
+    <div class="thirty-wrap float-anim">
+      <span class="thirty-bg-text">30</span>
+      <div class="thirty-label">
+        <span class="wonderful">Wonderful</span>
+        <span class="years">Years</span>
+      </div>
+    </div>
+
+    <div class="subtitle-band">of Service, Friendship &amp; Community</div>
+
+    <!-- Save the date -->
+    <div class="std-card">
+      <div class="std-label">⭐ Save the Date ⭐</div>
+      <div class="std-dates">May 16 &amp; 17</div>
+      <div class="std-day">Saturday &amp; Sunday &nbsp;·&nbsp; 2026</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════════════════════ COUNTDOWN ══════════════════════════════ -->
+<section class="countdown-section reveal">
+  <div class="container">
+    <div class="countdown-title">⏳ Countdown to the Celebration</div>
+    <div class="countdown-grid">
+      <div class="cd-block"><div class="cd-num" id="cd-days">00</div><div class="cd-label">Days</div></div>
+      <div class="cd-block"><div class="cd-num" id="cd-hours">00</div><div class="cd-label">Hours</div></div>
+      <div class="cd-block"><div class="cd-num" id="cd-mins">00</div><div class="cd-label">Minutes</div></div>
+      <div class="cd-block"><div class="cd-num" id="cd-secs">00</div><div class="cd-label">Seconds</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════ MILESTONE STRIP ══════════════════════════════ -->
+<div class="milestone-strip reveal">
+  <div class="container">
+    <div class="d-flex justify-content-center align-items-start flex-wrap gap-4 gap-md-0">
+      <div class="px-4 text-center flex-fill">
+        <div class="milestone-num">1996</div>
+        <div class="milestone-desc">Year Founded</div>
+      </div>
+      <div class="ms-divider d-none d-md-block"></div>
+      <div class="px-4 text-center flex-fill">
+        <div class="milestone-num">30</div>
+        <div class="milestone-desc">Pearl Jubilee Years</div>
+      </div>
+      <div class="ms-divider d-none d-md-block"></div>
+      <div class="px-4 text-center flex-fill">
+        <div class="milestone-num">2 Days</div>
+        <div class="milestone-desc">Special Weekend</div>
+      </div>
+      <div class="ms-divider d-none d-md-block"></div>
+      <div class="px-4 text-center flex-fill">
+        <div class="milestone-num">∞</div>
+        <div class="milestone-desc">Memories Made</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════ HIGHLIGHTS ══════════════════════════════ -->
+<section class="highlights-section">
+  <div class="container">
+    <div class="ornament-divider mb-4">✦</div>
+    <h2 class="section-heading reveal">A Special Weekend Celebration</h2>
+    <p class="section-sub reveal">Three decades of togetherness — celebrated with joy</p>
+
+    <div class="row g-3 g-md-4 mt-2">
+      <div class="col-6 col-md-3 reveal">
+        <div class="highlight-card">
+          <span class="hi-icon">🎭</span>
+          <div class="hi-title">Cultural Programs</div>
+          <div class="hi-desc">Classical dance, music &amp; performances celebrating our rich heritage</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3 reveal">
+        <div class="highlight-card">
+          <span class="hi-icon">🎶</span>
+          <div class="hi-title">Entertainment</div>
+          <div class="hi-desc">Live music, bhajans &amp; joyful performances for the entire community</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3 reveal">
+        <div class="highlight-card">
+          <span class="hi-icon">🤝</span>
+          <div class="hi-title">Fellowship</div>
+          <div class="hi-desc">Reconnect, share stories and strengthen bonds of friendship</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3 reveal">
+        <div class="highlight-card">
+          <span class="hi-icon">🏆</span>
+          <div class="hi-title">Pearl Jubilee</div>
+          <div class="hi-desc">Honoring 30 remarkable years of community service &amp; dedication</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════ COMING SOON ══════════════════════════════ -->
+<section class="coming-soon-section reveal">
+  <div class="container">
+    <div class="ornament-divider mb-4">✦</div>
+    <div class="cs-badge">🌐 Website Coming Soon</div>
+    <h2 class="cs-title">More Details Coming Soon</h2>
+    <p class="cs-desc">
+      Full event details, registration, venue information, and programme schedule
+      will be announced shortly. Stay connected with us!
+    </p>
+
+    <div class="notify-form" id="notifyForm">
+      <input type="email" id="emailInput" placeholder="Enter your email address" />
+      <button class="btn-gold" onclick="handleNotify()">Notify Me</button>
+    </div>
+    <div class="success-msg" id="successMsg">
+      🎉 Thank you! We'll keep you updated about the celebration.
+    </div>
+
+    <div class="mt-3" style="color:rgba(250,245,233,.4);font-size:.8rem;letter-spacing:.05em;">
+      No spam, ever. Unsubscribe anytime.
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════ FOOTER ══════════════════════════════ -->
+<footer class="reveal">
+  <div class="footer-logo">IASCC NY &nbsp;·&nbsp; 1996 – 2026</div>
+  <div class="footer-sub">Indo-American Senior Citizen Center of New York, Inc. &nbsp;|&nbsp; Celebrating Pearl Jubilee Year</div>
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+/* ─── PARTICLES ─── */
+const canvas = document.getElementById('particles');
+const ctx = canvas.getContext('2d');
+let W, H, particles = [];
+
+function resize() {
+  W = canvas.width  = window.innerWidth;
+  H = canvas.height = window.innerHeight;
+}
+resize();
+window.addEventListener('resize', resize);
+
+function Particle() {
+  this.reset = function() {
+    this.x = Math.random() * W;
+    this.y = Math.random() * H + H;
+    this.size = Math.random() * 2.5 + .5;
+    this.speedY = -(Math.random() * .6 + .2);
+    this.speedX = (Math.random() - .5) * .3;
+    this.opacity = Math.random() * .6 + .1;
+    this.gold = Math.random() > .5;
+  };
+  this.reset();
+  this.y = Math.random() * H; // spread on init
+}
+
+for (let i = 0; i < 100; i++) particles.push(new Particle());
+
+function drawParticles() {
+  ctx.clearRect(0, 0, W, H);
+  particles.forEach(p => {
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+    ctx.fillStyle = p.gold
+      ? `rgba(212,175,55,${p.opacity})`
+      : `rgba(250,245,233,${p.opacity * .5})`;
+    ctx.fill();
+    p.x += p.speedX;
+    p.y += p.speedY;
+    if (p.y < -10) p.reset();
+  });
+  requestAnimationFrame(drawParticles);
+}
+drawParticles();
+
+/* ─── COUNTDOWN ─── */
+function updateCountdown() {
+  const target = new Date('2026-05-16T10:00:00');
+  const now    = new Date();
+  const diff   = target - now;
+
+  if (diff <= 0) {
+    document.getElementById('cd-days').textContent  = '00';
+    document.getElementById('cd-hours').textContent = '00';
+    document.getElementById('cd-mins').textContent  = '00';
+    document.getElementById('cd-secs').textContent  = '00';
+    return;
+  }
+
+  const pad = n => String(Math.floor(n)).padStart(2, '0');
+  document.getElementById('cd-days').textContent  = pad(diff / 86400000);
+  document.getElementById('cd-hours').textContent = pad((diff % 86400000) / 3600000);
+  document.getElementById('cd-mins').textContent  = pad((diff % 3600000)  / 60000);
+  document.getElementById('cd-secs').textContent  = pad((diff % 60000)    / 1000);
+}
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+/* ─── SCROLL REVEAL ─── */
+const reveals = document.querySelectorAll('.reveal');
+const io = new IntersectionObserver(entries => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('visible'), i * 80);
+      io.unobserve(e.target);
+    }
+  });
+}, { threshold: .12 });
+reveals.forEach(el => io.observe(el));
+
+/* ─── NOTIFY ME ─── */
+function handleNotify() {
+  const val = document.getElementById('emailInput').value.trim();
+  if (!val || !val.includes('@')) {
+    document.getElementById('emailInput').style.borderColor = '#e87';
+    setTimeout(() => document.getElementById('emailInput').style.borderColor = '', 1500);
+    return;
+  }
+  document.getElementById('notifyForm').style.display = 'none';
+  document.getElementById('successMsg').style.display = 'block';
+}
+</script>
+</body>
+</html>
